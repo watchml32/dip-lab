@@ -1,0 +1,17 @@
+import cv2
+img1 = cv2.imread("cat.jpg")
+img2 = cv2.imread("shanu.jpeg")
+if img1 is None or img2 is None:
+    print("Images not found")
+    exit()
+img2 = cv2.resize(img2, (img1.shape[1], img1.shape[0]))
+addition = cv2.add(img1, img2)
+subtraction = cv2.subtract(img1, img2)
+mean = cv2.mean(img1)
+print("Mean Value (B, G, R):", mean[:3])
+cv2.imshow("Image 1", img1)
+cv2.imshow("Image 2", img2)
+cv2.imshow("Addition", addition)
+cv2.imshow("Subtraction", subtraction)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
